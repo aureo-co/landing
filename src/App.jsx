@@ -1,5 +1,6 @@
-import { useState } from 'react';
 import * as D from './data.js';
+
+import { useState } from 'react';
 
 const Check = ({ c = '#C9A45C', s = 20 }) => (
   <svg aria-hidden="true" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="nofl"><path d="M20 6 9 17l-5-5" /></svg>
@@ -20,7 +21,7 @@ function Nav() {
         <a href="#top" className="logo">AUREO</a>
         <div className="nav-links">
           {D.nav.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
-          <Cta cls="sm">Quiero mi cupo</Cta>
+          <Cta cls="sm">{D.cta.nav}</Cta>
         </div>
       </nav>
     </header>
@@ -32,25 +33,25 @@ function Hero() {
     <section id="top" className="bg-dark">
       <div className="wrap hero">
         <div className="hero-copy">
-          <p className="badge"><span className="dot pulse" />Cohorte #19 · Inicia el 18 de noviembre</p>
-          <h1>Diseña tu ruta de inversión y haz tu primera inversión con criterio.</h1>
-          <p className="lead">Un programa práctico y sin tecnicismos para tomar control de tus finanzas, entender las alternativas que existen en Colombia y el mundo, y empezar a construir patrimonio para dormir más tranquilo.</p>
+          <p className="badge"><span className="dot pulse" />{D.hero.badge}</p>
+          <h1>{D.hero.title}</h1>
+          <p className="lead">{D.hero.lead}</p>
           <div className="row">
-            <Cta cls="lg">Quiero mi cupo →</Cta>
-            <a href={D.WA} className="btn ghost lg">Hablar con el equipo</a>
+            <Cta cls="lg">{D.cta.main}</Cta>
+            <a href={D.WA} className="btn ghost lg">{D.cta.team}</a>
           </div>
           <div className="row chips">
             {D.chips.map((c) => <span key={c} className="chip">{c}</span>)}
-            <span className="chip gold">+4.000 personas capacitadas</span>
+            <span className="chip gold">{D.hero.chipGold}</span>
           </div>
         </div>
         <aside className="panel">
           <div className="between">
             <div>
-              <p className="eyebrow acc">Tu ruta de inversión</p>
-              <p className="panel-title">De tu primera inversión a tu cifra mágica</p>
+              <p className="eyebrow acc">{D.heroPanel.eyebrow}</p>
+              <p className="panel-title">{D.heroPanel.title}</p>
             </div>
-            <span className="tag">Ilustrativo</span>
+            <span className="tag">{D.heroPanel.tag}</span>
           </div>
           <svg role="img" aria-label="Curva ascendente de patrimonio con tres hitos: primera inversión, plan de aportes y tu cifra mágica" viewBox="0 0 400 200" className="curve">
             {[50, 100, 150].map((y) => <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="#2A4C3D" strokeDasharray="3 5" />)}
@@ -69,7 +70,7 @@ function Hero() {
               <text x="388" y="197" textAnchor="end">Libertad financiera</text>
             </g>
           </svg>
-          <p className="mix-title">Un portafolio diversificado en 5 tipos de inversión</p>
+          <p className="mix-title">{D.heroPanel.mixTitle}</p>
           <div className="bar" aria-hidden="true">{D.mix.map(([c, w]) => <span key={c} style={{ flex: `${w} 1 0`, background: c }} />)}</div>
           <ul className="legend">
             {D.mix.map(([c, , t, d]) => (
@@ -85,21 +86,20 @@ function Hero() {
 const Stats = () => (
   <section className="bg-mid">
     <div className="wrap stats">
-      <div className="stat"><strong>73%</strong><span>de los colombianos no saben dónde invertir</span></div>
-      <div className="stat"><strong>1 de 10</strong><span>trabajadores formales invierte activamente</span></div>
-      <p className="stat-text">El problema no es la falta de opciones. Es el ruido. Este programa te da una ruta clara y simple para tomar tus primeras decisiones.</p>
+      {D.stats.map(([n, t]) => <div key={n} className="stat"><strong>{n}</strong><span>{t}</span></div>)}
+      <p className="stat-text">{D.statsText}</p>
     </div>
   </section>
 );
 
 const ForYou = () => (
   <section id="para-quien" className="wrap sec">
-    <Head eyebrow="Antes de inscribirte" title="Lo diseñamos para quien quiere tomar el control, no para quien busca atajos." />
+    <Head eyebrow={D.forYouCopy.eyebrow} title={D.forYouCopy.title} />
     <div className="row stretch">
       <div className="card-lg white grow">
         <div className="between wrapflex">
-          <h3 className="h3-lg">Es para ti si…</h3>
-          <span className="pill-green">Te identificas con 2 o más</span>
+          <h3 className="h3-lg">{D.forYouCopy.yesTitle}</h3>
+          <span className="pill-green">{D.forYouCopy.pill}</span>
         </div>
         <div className="row">
           {D.forYou.map(([h, d]) => (
@@ -111,14 +111,14 @@ const ForYou = () => (
         </div>
       </div>
       <div className="card-lg dark side">
-        <h3 className="h3-lg">No es para ti si…</h3>
+        <h3 className="h3-lg">{D.forYouCopy.noTitle}</h3>
         {D.notForYou.map((t) => (
           <div key={t} className="no">
             <span aria-hidden="true" className="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E08A7A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg></span>
             <span>{t}</span>
           </div>
         ))}
-        <div className="callout"><p>Aquí no hay fórmulas mágicas: hay criterio, disciplina y tiempo.</p></div>
+        <div className="callout"><p>{D.forYouCopy.callout}</p></div>
       </div>
     </div>
   </section>
@@ -128,8 +128,8 @@ const Transform = () => (
   <section className="tf-sec">
     <div className="wrap-box dark-box">
       <div className="between wrapflex end">
-        <Head light eyebrow="La transformación" title="Del ruido a una ruta de inversión clara en 9 sesiones." />
-        <div className="timeline"><span>Hoy</span><span aria-hidden="true" className="track"><span /></span><span className="acc">28 ene</span></div>
+        <Head light eyebrow={D.transformCopy.eyebrow} title={D.transformCopy.title} />
+        <div className="timeline"><span>{D.transformCopy.from}</span><span aria-hidden="true" className="track"><span /></span><span className="acc">{D.transformCopy.to}</span></div>
       </div>
       <div className="col">
         {D.transform.map(([b, a], i) => (
@@ -148,15 +148,15 @@ const Program = () => (
   <section id="programa" className="bg-sand">
     <div className="wrap sec">
       <div className="between wrapflex end">
-        <Head eyebrow="Programa y fechas" title="9 sesiones hacia la tranquilidad financiera.">
-          <p className="sub">Cubrimos todos los activos disponibles en Colombia y el mundo, en el orden en que los necesitas para armar tu portafolio.</p>
+        <Head eyebrow={D.programCopy.eyebrow} title={D.programCopy.title}>
+          <p className="sub">{D.programCopy.sub}</p>
         </Head>
-        <p className="range">18 nov 2026 → 28 ene 2027</p>
+        <p className="range">{D.programCopy.range}</p>
       </div>
       <div className="row">
         {D.sessions.map((s, i) => (
           <article key={s.title} className="session">
-            <div className="between"><span className="sn">SESIÓN {String(i + 1).padStart(2, '0')}</span><span className="date">{s.date}</span></div>
+            <div className="between"><span className="sn">{`${D.programCopy.sessionLabel} ${String(i + 1).padStart(2, '0')}`}</span><span className="date">{s.date}</span></div>
             <div><h3>{s.title}</h3><p className="it">{s.sub}</p></div>
             <ul className="bul">
               {s.items.map(([k, v]) => <li key={k}><span aria-hidden="true" className="bd" /><span><strong>{k}</strong> · {v}</span></li>)}
@@ -167,21 +167,21 @@ const Program = () => (
       </div>
       <article className="workshop">
         <div className="w-col">
-          <div className="row center"><span className="sn acc">SESIÓN 09</span><span className="date gold">28 ene</span></div>
-          <h3 className="w-title">Taller: construyendo mi portafolio de inversión</h3>
-          <p className="soft">De la teoría a la primera inversión real, paso a paso.</p>
+          <div className="row center"><span className="sn acc">{D.workshop.label}</span><span className="date gold">{D.workshop.date}</span></div>
+          <h3 className="w-title">{D.workshop.title}</h3>
+          <p className="soft">{D.workshop.sub}</p>
         </div>
         <div className="w-col">
-          <p className="eyebrow acc">Pasos del taller</p>
+          <p className="eyebrow acc">{D.workshop.stepsTitle}</p>
           {D.workshop.steps.map((t, i) => <div key={t} className="step"><strong>{i + 1}</strong><span>{t}</span></div>)}
         </div>
         <div className="w-col">
-          <p className="eyebrow acc">Activos que trabajamos</p>
+          <p className="eyebrow acc">{D.workshop.assetsTitle}</p>
           {D.workshop.assets.map((t) => <span key={t} className="asset">{t}</span>)}
         </div>
         <div className="result">
-          <p className="eyebrow acc">Resultado</p>
-          <p>Terminas con tu portafolio diseñado, tu primera inversión ejecutada y un plan de aportes mensuales activado.</p>
+          <p className="eyebrow acc">{D.workshop.resultTitle}</p>
+          <p>{D.workshop.result}</p>
         </div>
       </article>
     </div>
@@ -190,7 +190,7 @@ const Program = () => (
 
 const Includes = () => (
   <section id="incluye" className="wrap sec">
-    <Head eyebrow="Qué incluye" title="Todo lo que necesitas para pasar de la teoría a la práctica." />
+    <Head eyebrow={D.includesCopy.eyebrow} title={D.includesCopy.title} />
     <div className="row">
       {D.includes.map(([t, d], i) => (
         <div key={t} className="inc"><span className="sn">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>
@@ -203,20 +203,20 @@ const About = () => (
   <section className="wrap sec about-sec">
     <div className="about">
       <div className="photo">
-        <img src="/luis-felipe.png" alt="Luis Felipe Giraldo hablando en un evento" />
-        <span className="photo-tag">15 años enseñando a invertir</span>
+        <img src="/lfg.png" alt="Luis Felipe Giraldo hablando en un evento" />
+        <span className="photo-tag">{D.about.photoTag}</span>
       </div>
       <div className="about-copy">
-        <p className="eyebrow">Quién te acompaña</p>
-        <h2 className="name">Luis Felipe Giraldo</h2>
-        <p className="role">Exbanquero de inversión e inversionista · Grandes Patrimonios</p>
-        <p className="bio">Crecí en una familia de empresarios y me crié en Atlanta, donde empecé a trabajar en el mundo financiero. Pero lo que realmente me ha apasionado en los últimos 15 años ha sido ayudar a que cualquier persona pueda aprender, empezar a invertir y, como diría mi madre, “dormir tranquila”.</p>
-        <p className="quote">“Cuando controlas tus números y aseguras tu futuro financiero, nada te robará el sueño.”</p>
+        <p className="eyebrow">{D.about.eyebrow}</p>
+        <h2 className="name">{D.about.name}</h2>
+        <p className="role">{D.about.role}</p>
+        <p className="bio">{D.about.bio}</p>
+        <p className="quote">{D.about.quote}</p>
         <div className="row center">
-          <a href="https://www.linkedin.com/in/luisfelipegiraldo/" className="btn dark-btn sm">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>Ver LinkedIn
+          <a href={D.about.linkedinUrl} className="btn dark-btn sm">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>{D.about.linkedinLabel}
           </a>
-          <span className="muted">Programa creado y operado por Grandes Patrimonios × Zetta Ventures</span>
+          <span className="muted">{D.about.credit}</span>
         </div>
       </div>
     </div>
@@ -229,7 +229,7 @@ const About = () => (
 const Testimonials = () => (
   <section className="bg-sand">
     <div className="wrap sec">
-      <Head eyebrow="Impacto real" title="Lo que dicen quienes ya lo vivieron." />
+      <Head eyebrow={D.testimonialsCopy.eyebrow} title={D.testimonialsCopy.title} />
       <div className="row">
         {D.testimonials.map(([ini, name, role, text]) => (
           <figure key={name} className="quote-card">
@@ -245,19 +245,18 @@ const Testimonials = () => (
 
 const Pricing = () => (
   <section id="inversion" className="wrap sec">
-    <Head eyebrow="Inversión" title="La mejor primera inversión es entender dónde poner tu dinero." />
+    <Head eyebrow={D.pricing.eyebrow} title={D.pricing.title} />
     <div className="row stretch">
       <div className="price card-lg dark">
-        <div className="between wrapflex"><span className="eyebrow acc">Cohorte #19 · Aprende a invertir</span><span className="date gold">Pocos cupos disponibles</span></div>
-        <div><strong className="amount">$1.500.000</strong><span className="soft block">COP · pago único</span></div>
-        <div className="callout tight"><strong className="acc">$500.000 van a tus primeras inversiones</strong><span>No es solo teoría: parte de tu inscripción se destina a hacer tus primeras inversiones con nosotros, para que entiendas el proceso, las entidades y cómo hacerlo de principio a fin.</span></div>
+        <div className="between wrapflex"><span className="eyebrow acc">{D.pricing.tag}</span><span className="date gold">{D.pricing.scarcity}</span></div>
+        <div><strong className="amount">{D.pricing.amount}</strong><span className="soft block">{D.pricing.amountNote}</span></div>
+        <div className="callout tight"><strong className="acc">{D.pricing.calloutTitle}</strong><span>{D.pricing.calloutText}</span></div>
         <div className="col">{D.priceList.map((p) => <div key={p} className="pl"><Check /><span>{p}</span></div>)}</div>
-        <a href={D.WA} className="btn lg block">Quiero mi cupo →</a>
-        <p className="note">Te respondemos por WhatsApp con los pasos de inscripción y pago.</p>
+        <a href={D.WA} className="btn lg block">{D.cta.main}</a>
+        <p className="note">{D.pricing.note}</p>
       </div>
       <div className="aside-cards">
-        <div className="info"><h3>Por qué ahora</h3><p>Cada mes que tu dinero sigue quieto, el interés compuesto trabaja para alguien más. Empiezas en noviembre y en enero ya tienes tu portafolio y tu plan de aportes activo para arrancar el año.</p></div>
-        <div className="info"><h3>¿Conoces a alguien que lo necesita?</h3><p>Si un amigo o familiar necesita tomar control de sus finanzas o empezar a construir patrimonio para dormir más tranquilo, lo diseñamos para él. Compártele esta página.</p></div>
+        {D.pricing.aside.map(([h, p]) => <div key={h} className="info"><h3>{h}</h3><p>{p}</p></div>)}
       </div>
     </div>
   </section>
@@ -268,7 +267,7 @@ function Faq() {
   return (
     <section id="dudas" className="bg-sand">
       <div className="wrap narrow sec">
-        <Head eyebrow="Dudas" title="Esto es lo que más nos preguntan." />
+        <Head eyebrow={D.faqCopy.eyebrow} title={D.faqCopy.title} />
         <div className="col">
           {D.faqs.map(([q, a], i) => {
             const isOpen = open === i;
@@ -282,7 +281,7 @@ function Faq() {
             );
           })}
         </div>
-        <p className="muted-dark">¿Otra pregunta? <a href={D.WA}>Habla con el equipo por WhatsApp</a></p>
+        <p className="muted-dark">{D.faqCopy.ask} <a href={D.WA}>{D.faqCopy.link}</a></p>
       </div>
     </section>
   );
@@ -291,11 +290,11 @@ function Faq() {
 const Closing = () => (
   <section className="bg-dark">
     <div className="wrap closing">
-      <p className="eyebrow acc">Cohorte #19 · 18 nov 2026 — 28 ene 2027</p>
-      <h2>El 28 de enero puedes tener tu portafolio diseñado y tu primera inversión hecha.</h2>
-      <p className="lead center-t">O puedes seguir esperando a entender el mercado por tu cuenta. Nosotros te damos la ruta.</p>
-      <a href={D.WA} className="btn lg">Quiero mi cupo →</a>
-      <p className="note">$1.500.000 COP · incluye $500.000 para tus primeras inversiones · 9 sesiones en vivo y grabadas · sesiones personalizadas</p>
+      <p className="eyebrow acc">{D.closing.eyebrow}</p>
+      <h2>{D.closing.title}</h2>
+      <p className="lead center-t">{D.closing.lead}</p>
+      <a href={D.WA} className="btn lg">{D.cta.main}</a>
+      <p className="note">{D.closing.note}</p>
     </div>
   </section>
 );
@@ -304,11 +303,10 @@ const Footer = () => (
   <footer className="foot">
     <div className="wrap foot-in">
       <div className="between wrapflex gap40">
-        <div className="fcol"><span className="logo big">AUREO</span><span className="muted">Creado y operado por Grandes Patrimonios × Zetta Ventures</span><a href="https://aureocapital.co" className="acc-link">aureocapital.co</a></div>
-        <div className="fcol"><strong>Luis Felipe Giraldo</strong><span className="muted">Grandes Patrimonios · +57 312 743 3687</span><a href="mailto:luis.giraldo@grandespatrimonios.co" className="mint">luis.giraldo@grandespatrimonios.co</a></div>
-        <div className="fcol"><strong>Alejandra López de Mesa</strong><span className="muted">Zetta Ventures · +57 301 457 1041</span><a href="mailto:alejandra@zettaventures.co" className="mint">alejandra@zettaventures.co</a></div>
+        <div className="fcol"><span className="logo big">AUREO</span><span className="muted">{D.footer.credit}</span><a href={D.footer.siteUrl} className="acc-link">{D.footer.siteLabel}</a></div>
+        {D.footer.contacts.map(([n, r, e]) => <div key={e} className="fcol"><strong>{n}</strong><span className="muted">{r}</span><a href={`mailto:${e}`} className="mint">{e}</a></div>)}
       </div>
-      <p className="legal">Nuestro contenido es orientación educativa y no constituye una recomendación profesional para realizar inversiones. © 2026 Aureo. Todos los derechos reservados.</p>
+      <p className="legal">{D.footer.legal}</p>
     </div>
   </footer>
 );

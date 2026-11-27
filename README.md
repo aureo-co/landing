@@ -37,7 +37,7 @@ npm run preview
 - `src/App.jsx`: Contains all visual layout structures, individual section components (Hero, Stats, Program, FAQ, etc.), and their composition.
 - `src/data.js`: **Centralized content dictionary**. All Spanish copywriting, session details, FAQs, testimonials, and WhatsApp redirect URLs (`WA`) must be edited here.
 - `src/styles.css`: Contains all design tokens (color variables, fonts, spacing) and responsive Flexbox layouts.
-- `public/luis-felipe.png`: Profile photo of the program presenter (Luis Felipe Giraldo).
+- `public/lfg.png`: Profile photo of the program presenter (Luis Felipe Giraldo).
 
 ## ✍️ Development Agreements & Code Style
 1. **Content Separation**: Never hardcode or edit business copy, prices, or dates directly in `App.jsx`. Always edit them inside `src/data.js`.
