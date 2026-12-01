@@ -12,7 +12,8 @@ export async function GET(request) {
     if (!res || !res.stream) return json({ content: null });
     const content = JSON.parse(await new Response(res.stream).text());
     return json({ content });
-  } catch {
+  } catch (err) {
+    console.error('[content] GET storage error:', err && err.name, err && err.message);
     return json({ error: 'storage_error' }, 502);
   }
 }
@@ -35,7 +36,8 @@ export async function PUT(request) {
       allowOverwrite: true,
       contentType: 'application/json'
     });
-  } catch {
+  } catch (err) {
+    console.error('[content] PUT storage error:', err && err.name, err && err.message);
     return json({ error: 'storage_error' }, 502);
   }
 
