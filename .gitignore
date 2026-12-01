@@ -34,3 +34,6 @@ lerna-debug.log*
 .idea/
 .vscode/
 *.local
+
+# Generated at build time from Vercel Blob
+src/content.generated.json

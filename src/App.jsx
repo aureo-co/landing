@@ -1,6 +1,5 @@
-import * as D from './data.js';
-
 import { useState } from 'react';
+import D from './content.js';
 
 const Check = ({ c = '#C9A45C', s = 20 }) => (
   <svg aria-hidden="true" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="nofl"><path d="M20 6 9 17l-5-5" /></svg>
