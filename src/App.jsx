@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import D from './content.js';
+import { useState } from 'react';
 
 const Check = ({ c = '#C9A45C', s = 20 }) => (
   <svg aria-hidden="true" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="nofl"><path d="M20 6 9 17l-5-5" /></svg>
@@ -313,7 +314,20 @@ const Footer = () => (
 export default function App() {
   return (
     <>
-      <Nav /><Hero /><Stats /><ForYou /><Transform /><Program /><Includes /><About /><Testimonials /><Pricing /><Faq /><Closing /><Footer />
+      <Nav />
+      <Hero />
+      <Stats />
+      <ForYou />
+      <Transform />
+      <Program />
+      <Includes />
+      <About />
+      <Testimonials />
+      <Pricing />
+      <Faq />
+      <Closing />
+      <Footer />
+      <Analytics />
     </>
   );
 }
