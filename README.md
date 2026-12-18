@@ -1,6 +1,6 @@
-# Aureo — Landing "Aprende a invertir" · Cohort #19
+# Cimiento — Landing "Aprende a invertir" · Cohort #19
 
-This is the repository for the landing page of the financial education program **"Aprende a invertir" (Cohort #19)**, operated by **Aureo** (Grandes Patrimonios × Zetta Ventures). 
+This is the repository for the landing page of the financial education program **"Aprende a invertir" (Cohort #19)**, operated by **Cimiento** (Grandes Patrimonios × Zetta Ventures). 
 
 It is a single-page application (SPA) optimized for conversions, with the main goal of directing visitors to contact the team via WhatsApp to enroll.
 
@@ -70,7 +70,7 @@ How it works:
 
 Things to know:
 - **Defaults vs saved content**: `src/data.js` is the fallback. Saved content overrides it per top-level key, so deleting `content.json` from the Blob returns the site to the defaults on the next build.
-- **Everything is editable except**: the presenter photo, the SVG curve labels, the AUREO wordmark, and the `index.html` title and description.
+- **Everything is editable except**: the presenter photo, the SVG curve labels, the CIMIENTO wordmark, and the `index.html` title and description.
 - **Legal copy**: the footer disclaimer and the FAQ answers are editable by decision of the owner. Never add guaranteed-return claims or specific percentage figures. The admin shows a warning on these sections, but it does not block the save.
 - **Concurrent edits**: saves are last-write-wins, with no conflict detection between two editors.
 - **Revoking access**: change `ADMIN_PASSWORD` in Vercel. Changing `SESSION_SECRET` ends every active session.

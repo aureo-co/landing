@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { SECTIONS } from './schema.js';
 import { FieldView, Icon } from './editors.jsx';
-import { hydrate, normalize, validate, scanWarnings, waLink, topFields } from './validate.js';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { hydrate, normalize, scanWarnings, topFields, validate, waLink } from './validate.js';
+
+import { SECTIONS } from './schema.js';
 
 const MESSAGES = {
   401: 'La contraseña no es correcta.',
@@ -52,7 +53,7 @@ function Login({ expired, onLogin }) {
         <h1>Administrar contenido</h1>
         {expired
           ? <p className="notice warn" role="status"><Icon n="alert" /><span><strong>Tu sesión terminó.</strong> Tus cambios siguen aquí. Inicia sesión de nuevo para continuar.</span></p>
-          : <p className="muted">Ingresa la contraseña del equipo para editar la página de Aureo.</p>}
+          : <p className="muted">Ingresa la contraseña del equipo para editar la página de Cimiento.</p>}
         <div className="field">
           <label htmlFor="pw">Contraseña</label>
           <input id="pw" ref={ref} type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'pw-e' : undefined} />

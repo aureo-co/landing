@@ -1,5 +1,5 @@
 export const waPhone = '573127433687';
-export const waMessage = 'Hola, quiero información para inscribirme en la cohorte #19 del programa Aprende a invertir de Aureo.';
+export const waMessage = 'Hola, quiero información para inscribirme en el siguiente cohorte del programa Aprende a invertir de Cimiento.';
 export const WA = `https://wa.me/${waPhone}?text=` + encodeURIComponent(waMessage);
 
 export const nav = [['para-quien', 'Para quién es'], ['programa', 'Programa y fechas'], ['incluye', 'Qué incluye'], ['inversion', 'Inversión'], ['dudas', 'Dudas']];
@@ -219,11 +219,11 @@ export const closing = {
 };
 export const footer = {
   credit: 'Creado y operado por Grandes Patrimonios × Zetta Ventures',
-  siteUrl: 'https://aureocapital.co',
-  siteLabel: 'aureocapital.co',
+  siteUrl: 'https://www.cimientoinvest.co/',
+  siteLabel: 'cimientoinvest.co',
   contacts: [
     ['Luis Felipe Giraldo', 'Grandes Patrimonios · +57 312 743 3687', 'luis.giraldo@grandespatrimonios.co'],
     ['Alejandra López de Mesa', 'Zetta Ventures · +57 301 457 1041', 'alejandra@zettaventures.co']
   ],
-  legal: 'Nuestro contenido es orientación educativa y no constituye una recomendación profesional para realizar inversiones. © 2026 Aureo. Todos los derechos reservados.'
+  legal: 'Nuestro contenido es orientación educativa y no constituye una recomendación profesional para realizar inversiones. © 2027 Cimiento. Todos los derechos reservados.'
 };

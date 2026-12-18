@@ -18,7 +18,7 @@ function Nav() {
   return (
     <header className="bg-dark nav-wrap">
       <nav className="wrap nav">
-        <a href="#top" className="logo">AUREO</a>
+        <a href="#top" className="logo">CIMIENTO</a>
         <div className="nav-links">
           {D.nav.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
           <Cta cls="sm">{D.cta.nav}</Cta>
@@ -303,7 +303,7 @@ const Footer = () => (
   <footer className="foot">
     <div className="wrap foot-in">
       <div className="between wrapflex gap40">
-        <div className="fcol"><span className="logo big">AUREO</span><span className="muted">{D.footer.credit}</span><a href={D.footer.siteUrl} className="acc-link">{D.footer.siteLabel}</a></div>
+        <div className="fcol"><span className="logo big">CIMIENTO</span><span className="muted">{D.footer.credit}</span><a href={D.footer.siteUrl} className="acc-link">{D.footer.siteLabel}</a></div>
         {D.footer.contacts.map(([n, r, e]) => <div key={e} className="fcol"><strong>{n}</strong><span className="muted">{r}</span><a href={`mailto:${e}`} className="mint">{e}</a></div>)}
       </div>
       <p className="legal">{D.footer.legal}</p>

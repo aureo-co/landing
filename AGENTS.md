@@ -32,4 +32,4 @@ This file provides guidance to agents when working with code in this repository.
   - No external routers or state management; the landing stays a static single page with no runtime data fetching. The admin is a separate Vite entry, not a route of the landing.
   - All CTAs must use the prefilled `WA` link derived from `waPhone` and `waMessage` in the content.
   - Legal compliance: By explicit owner decision, the footer disclaimer (`footer.legal`) and the FAQ answers are editable from the admin, and the admin only warns, it does not block. Agents must still never add claims of guaranteed returns or specific percentage figures, and must not change the default disclaimer or the default FAQ wording in `data.js` unless the user asks for it.
-  - Not editable from the admin: the presenter photo, the SVG curve labels and `aria-label`, the AUREO wordmark, and the `index.html` title and description.
+  - Not editable from the admin: the presenter photo, the SVG curve labels and `aria-label`, the CIMIENTO wordmark, and the `index.html` title and description.
