@@ -6,7 +6,9 @@ const CAMPOS = ['nombre', 'correo', 'celular'];
 const ISO = 'M103 10V32Q103 42 94 47L36 77Q24 83 24 100V120Q24 129 13 133Q13 118 9 102V80Q9 59 30 50ZM103 57.5V88L57 112Q48 117 48 129V136Q40 135 35 126V103Q35 94 43 90ZM103 103V128Q103 134 94 136.5L64 143.5H57V135Q57 128 63 124Z';
 const LOGO = '/brand/logo/cimiento-horizontal-color-fondo-oscuro.svg';
 
-const vacio = () => ({ perfil: null, i: 0, r: {}, id: null, en: false, c: { nombre: '', correo: '', celular: '' } });
+const DIA = 24 * 60 * 60 * 1000;
+// web: honeypot (people never see it, bots fill it). t0: when the survey started, for the time-to-complete check.
+const vacio = () => ({ perfil: null, i: 0, r: {}, id: null, en: false, web: '', t0: 0, c: { nombre: '', correo: '', celular: '' } });
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const porEnlace = () => { const h = location.hash.slice(1); return Object.hasOwn(P, h) ? h : null; };
 const guardar = (s) => { try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* storage unavailable */ } };
@@ -28,7 +30,8 @@ const texto = (q, r) => {
   const a = r[q.id];
   if (!a) return '';
   if (q.t === 'abierta') return a.txt.trim();
-  return a.v.map((v) => (v === 'Otro' && a.otro.trim() ? 'Otro: ' + a.otro.trim() : v)).join(' | ');
+  // "|" is the separator between options on the server, so it cannot appear inside the free text.
+  return a.v.map((v) => (v === 'Otro' && a.otro.trim() ? 'Otro: ' + a.otro.trim().replaceAll('|', '/') : v)).join(' | ');
 };
 
 const Logo = ({ cls = '' }) => <img src={LOGO} alt="Cimiento Invest" width="1003" height="271" className={`sv-logo ${cls}`} />;
@@ -97,7 +100,7 @@ export default function Survey() {
       return;
     }
     const c = { nombre: s.c.nombre.trim(), correo: s.c.correo.trim(), celular: s.c.celular.trim() };
-    setS((p) => (p.perfil !== sel || !p.id ? { ...p, c, perfil: sel, i: 0, r: {}, id: nuevoId(), en: true } : { ...p, c, en: true }));
+    setS((p) => (p.perfil !== sel || !p.id ? { ...p, c, perfil: sel, i: 0, r: {}, id: nuevoId(), t0: Date.now(), en: true } : { ...p, c, en: true }));
     setAviso('');
     setFallo(false);
     foco.current = true;
@@ -136,9 +139,10 @@ export default function Survey() {
       setAviso('');
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
       try {
+        const ms = Math.round(Math.min(Date.now() - (s.t0 || 0), 6 * DIA));
         const res = await fetch(ENDPOINT, {
-          method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ id: s.id, perfil: p.k, nombre: s.c.nombre, correo: s.c.correo, celular: s.c.celular, autoriza: true, respuestas: Object.fromEntries(p.q.map((x) => [x.id, texto(x, s.r)])) })
+          method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: s.id, perfil: p.k, nombre: s.c.nombre, correo: s.c.correo, celular: s.c.celular, autoriza: true, website: s.web || '', ms, respuestas: Object.fromEntries(p.q.map((x) => [x.id, texto(x, s.r)])) })
         });
         const j = await res.json();
         if (!j.ok) throw new Error('rechazado');
@@ -205,6 +209,10 @@ export default function Survey() {
                   <input className="sv-texto" id="celular" name="tel" type="tel" inputMode="tel" autoComplete="tel" maxLength={25} value={s.c.celular} onChange={(e) => setCampo('celular', e.target.value)} aria-invalid={!!errs.celular} aria-describedby="e-celular" />
                   <p className="sv-error" id="e-celular">{errs.celular}</p>
                 </div>
+              </div>
+              <div className="sv-web" aria-hidden="true">
+                <label htmlFor="ref-extra">Deja este campo vacío</label>
+                <input id="ref-extra" name="ref-extra" type="text" tabIndex={-1} autoComplete="off" maxLength={200} value={s.web || ''} onChange={(e) => setS((p) => ({ ...p, web: e.target.value }))} />
               </div>
               <h2 id="hp">¿Cuál de estas frases te describe?</h2>
               <div className="sv-ops" role="radiogroup" aria-labelledby="hp" aria-describedby="e-perfil">

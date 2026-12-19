@@ -76,6 +76,7 @@ body{margin:0;background:var(--ci-bosque);color:var(--ci-bosque);font:400 16px/1
 .sv-campo label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 .sv-par{display:flex;flex-wrap:wrap;gap:0 14px}
 .sv-par>.sv-campo{flex:1 1 180px}
+.sv-web{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .sv-permiso{display:flex;gap:12px;margin-top:22px;font-size:14px;line-height:1.5;cursor:pointer}
 .sv-permiso input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ci-esmeralda)}
 .sv-datos .sv-btn{width:100%;margin-top:20px}

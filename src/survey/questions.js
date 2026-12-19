@@ -1,7 +1,7 @@
 // Survey content. Copy is fixed in code on purpose (not part of src/data.js or the admin).
-// While ENDPOINT is empty the page runs in review mode: nothing is saved.
-// Paste the Apps Script URL (ends in /exec) to enable saving.
-export const ENDPOINT = '';
+// Responses are saved by the Vercel Function api/survey.js (private Vercel Blob).
+// If ENDPOINT is emptied the page runs in review mode: nothing is saved.
+export const ENDPOINT = '/api/survey';
 
 // t: 'una' | 'varias' | 'abierta'   max: max checkboxes   solas: options that cannot be combined with others
 const LUGAR = ['Cuenta de ahorros', 'CDT', 'Fondo colectivo o fiducia', 'Acciones o ETF', 'Finca raíz', 'Pensiones voluntarias', 'Criptoactivos', 'Hoy no tengo dinero disponible', 'Otro'];
