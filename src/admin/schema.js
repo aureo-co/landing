@@ -146,7 +146,7 @@ export const SECTIONS = [
 export function blank(spec) {
   switch (spec.type) {
     case 'tuples': return spec.cols.map(() => '');
-    case 'mix': return ['#C9A45C', 10, '', ''];
+    case 'mix': return ['#82C96E', 10, '', ''];
     case 'sessions': return Object.fromEntries(spec.fields.map((f) => [f.key, f.type === 'tuples' ? [blank(f)] : '']));
     default: return '';
   }

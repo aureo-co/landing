@@ -1,10 +1,9 @@
 import { Analytics } from '@vercel/analytics/react';
 import D from './content.js';
 import { useState } from 'react';
+import { Icon, FOR_YOU_ICONS, SESSION_ICONS, INCLUDES_ICONS } from './icons.jsx';
 
-const Check = ({ c = '#C9A45C', s = 20 }) => (
-  <svg aria-hidden="true" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="nofl"><path d="M20 6 9 17l-5-5" /></svg>
-);
+const Check = ({ c, s = 20, cls = 'nofl' }) => <Icon name="check" s={s} c={c} cls={cls} />;
 const Cta = ({ href = '#inversion', children, cls = '' }) => <a href={href} className={`btn ${cls}`}>{children}</a>;
 const Head = ({ eyebrow, title, children, light }) => (
   <div className="head">
@@ -18,7 +17,9 @@ function Nav() {
   return (
     <header className="bg-dark nav-wrap">
       <nav className="wrap nav">
-        <a href="#top" className="logo">CIMIENTO</a>
+        <a href="#top" className="logo-link" aria-label="Cimiento Invest">
+          <img src="/brand/logo/cimiento-horizontal-color-fondo-oscuro.svg" alt="Cimiento Invest" width="1003" height="271" className="ci-logo" />
+        </a>
         <div className="nav-links">
           {D.nav.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
           <Cta cls="sm">{D.cta.nav}</Cta>
@@ -54,18 +55,18 @@ function Hero() {
             <span className="tag">{D.heroPanel.tag}</span>
           </div>
           <svg role="img" aria-label="Curva ascendente de patrimonio con tres hitos: primera inversión, plan de aportes y tu cifra mágica" viewBox="0 0 400 200" className="curve">
-            {[50, 100, 150].map((y) => <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="#2A4C3D" strokeDasharray="3 5" />)}
-            <path d="M12 172 C 80 168, 140 156, 200 124 S 320 46, 384 22 L 384 180 L 12 180 Z" fill="#C9A45C" fillOpacity="0.1" />
-            <path d="M12 172 C 80 168, 140 156, 200 124 S 320 46, 384 22" fill="none" stroke="#C9A45C" strokeWidth="3" strokeLinecap="round" />
-            {[[62, 167, '#C9A45C', 11, 5], [200, 124, '#C9A45C', 11, 5], [384, 22, '#9ED2B4', 14, 6]].map(([x, y, c, r1, r2]) => (
+            {[50, 100, 150].map((y) => <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="#1F5244" strokeDasharray="3 5" />)}
+            <path d="M12 172 C 80 168, 140 156, 200 124 S 320 46, 384 22 L 384 180 L 12 180 Z" fill="#82C96E" fillOpacity="0.1" />
+            <path d="M12 172 C 80 168, 140 156, 200 124 S 320 46, 384 22" fill="none" stroke="#82C96E" strokeWidth="3" strokeLinecap="round" />
+            {[[62, 167, '#82C96E', 11, 5], [200, 124, '#82C96E', 11, 5], [384, 22, '#82C96E', 14, 6]].map(([x, y, c, r1, r2]) => (
               <g key={x}><circle cx={x} cy={y} r={r1} fill={c} fillOpacity="0.22" /><circle cx={x} cy={y} r={r2} fill={c} /></g>
             ))}
             <g fontFamily="Inter, sans-serif" fontSize="12" fontWeight="600" fill="#F4EFE7">
               <text x="50" y="146">Primera inversión</text>
               <text x="212" y="140">Plan de aportes</text>
-              <text x="366" y="27" textAnchor="end" fill="#9ED2B4" fontWeight="700">Tu cifra mágica</text>
+              <text x="366" y="27" textAnchor="end" fill="#82C96E" fontWeight="700">Tu cifra mágica</text>
             </g>
-            <g fontFamily="Inter, sans-serif" fontSize="11" fill="#9FB5A9">
+            <g fontFamily="Inter, sans-serif" fontSize="11" fill="#A3BEB1">
               <text x="12" y="197">Hoy</text>
               <text x="388" y="197" textAnchor="end">Libertad financiera</text>
             </g>
@@ -102,9 +103,9 @@ const ForYou = () => (
           <span className="pill-green">{D.forYouCopy.pill}</span>
         </div>
         <div className="row">
-          {D.forYou.map(([h, d]) => (
+          {D.forYou.map(([h, d], i) => (
             <div key={h} className="mini">
-              <span aria-hidden="true" className="ico"><Check c="#2E7D5B" s={22} /></span>
+              <span aria-hidden="true" className="ico"><Icon name={FOR_YOU_ICONS[i]} s={24} /></span>
               <strong>{h}</strong><span>{d}</span>
             </div>
           ))}
@@ -114,7 +115,7 @@ const ForYou = () => (
         <h3 className="h3-lg">{D.forYouCopy.noTitle}</h3>
         {D.notForYou.map((t) => (
           <div key={t} className="no">
-            <span aria-hidden="true" className="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E08A7A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18M6 6l12 12" /></svg></span>
+            <span aria-hidden="true" className="x"><Icon name="cerrar" s={14} /></span>
             <span>{t}</span>
           </div>
         ))}
@@ -135,8 +136,8 @@ const Transform = () => (
         {D.transform.map(([b, a], i) => (
           <div key={i} className="tf-row">
             <div className="tf-before"><span className="num">{String(i + 1).padStart(2, '0')}</span><span>{b}</span></div>
-            <span aria-hidden="true" className="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E3B2F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-            <div className="tf-after"><Check c="#2E7D5B" /><strong>{a}</strong></div>
+            <span aria-hidden="true" className="arrow"><Icon name="flecha-derecha" s={20} /></span>
+            <div className="tf-after"><Check c="#3F8459" /><strong>{a}</strong></div>
           </div>
         ))}
       </div>
@@ -156,7 +157,13 @@ const Program = () => (
       <div className="row">
         {D.sessions.map((s, i) => (
           <article key={s.title} className="session">
-            <div className="between"><span className="sn">{`${D.programCopy.sessionLabel} ${String(i + 1).padStart(2, '0')}`}</span><span className="date">{s.date}</span></div>
+            <div className="between">
+              <div className="row center">
+                {SESSION_ICONS[i] && <Icon name={SESSION_ICONS[i]} s={22} />}
+                <span className="sn">{`${D.programCopy.sessionLabel} ${String(i + 1).padStart(2, '0')}`}</span>
+              </div>
+              <span className="date">{s.date}</span>
+            </div>
             <div><h3>{s.title}</h3><p className="it">{s.sub}</p></div>
             <ul className="bul">
               {s.items.map(([k, v]) => <li key={k}><span aria-hidden="true" className="bd" /><span><strong>{k}</strong> · {v}</span></li>)}
@@ -167,7 +174,11 @@ const Program = () => (
       </div>
       <article className="workshop">
         <div className="w-col">
-          <div className="row center"><span className="sn acc">{D.workshop.label}</span><span className="date gold">{D.workshop.date}</span></div>
+          <div className="row center">
+            <Icon name="taller" s={24} cls="ci-icono acc" />
+            <span className="sn acc">{D.workshop.label}</span>
+            <span className="date gold">{D.workshop.date}</span>
+          </div>
           <h3 className="w-title">{D.workshop.title}</h3>
           <p className="soft">{D.workshop.sub}</p>
         </div>
@@ -193,7 +204,14 @@ const Includes = () => (
     <Head eyebrow={D.includesCopy.eyebrow} title={D.includesCopy.title} />
     <div className="row">
       {D.includes.map(([t, d], i) => (
-        <div key={t} className="inc"><span className="sn">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>
+        <div key={t} className="inc">
+          <div className="between">
+            <span className="sn">{String(i + 1).padStart(2, '0')}</span>
+            {INCLUDES_ICONS[i] && <Icon name={INCLUDES_ICONS[i]} s={24} />}
+          </div>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </div>
       ))}
     </div>
   </section>
@@ -303,7 +321,13 @@ const Footer = () => (
   <footer className="foot">
     <div className="wrap foot-in">
       <div className="between wrapflex gap40">
-        <div className="fcol"><span className="logo big">CIMIENTO</span><span className="muted">{D.footer.credit}</span><a href={D.footer.siteUrl} className="acc-link">{D.footer.siteLabel}</a></div>
+        <div className="fcol">
+          <a href="#top" className="logo-link" aria-label="Cimiento Invest">
+            <img src="/brand/logo/cimiento-horizontal-color-fondo-oscuro.svg" alt="Cimiento Invest" width="1003" height="271" className="ci-logo" />
+          </a>
+          <span className="muted">{D.footer.credit}</span>
+          <a href={D.footer.siteUrl} className="acc-link">{D.footer.siteLabel}</a>
+        </div>
         {D.footer.contacts.map(([n, r, e]) => <div key={e} className="fcol"><strong>{n}</strong><span className="muted">{r}</span><a href={`mailto:${e}`} className="mint">{e}</a></div>)}
       </div>
       <p className="legal">{D.footer.legal}</p>

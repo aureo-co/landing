@@ -53,9 +53,9 @@ npm run preview
 2. **Colombia Localization (es-CO)**: All user-facing content is written in Spanish using an engaging yet professional "tú" (informal) tone, and is entirely free of financial jargon.
 3. **Currency Formatting**: Monetary figures must be formatted using dots as thousands separators (e.g., `$1.500.000 COP`), never commas or decimal values.
 4. **Design System Constraints**:
-   - Primary color tokens: `--dark` (`#1E3B2F`), `--cream` (`#F4EFE7`), `--sand` (`#ECE6DB`), `--accent` (`#C9A45C`), `--gold-text` (`#7A5C1E`).
-   - **Contrast Warning**: Avoid using the golden `--accent` color for text copy on a `--cream` background (it fails WCAG AA accessibility contrast ratios). Use `--gold-text` instead.
-5. **No Raw Emojis**: Always use inline SVGs instead of raw emojis to maintain the brand's premium, clean aesthetic.
+   - Primary color tokens (`--ci-*`): `--ci-bosque` (`#0E2E26`), `--ci-pino` (`#164035`), `--ci-pino-medio` (`#1F5244`), `--ci-pino-borde` (`#2A5A4B`), `--ci-esmeralda` (`#3F8459`), `--ci-brote` (`#82C96E`), `--ci-crema` (`#F4EFE7`), `--ci-arena` (`#ECE6DB`), `--ci-tinta` (`#55605A`), `--ci-texto-acento` (`#1E4E38`), `--ci-suave` (`#D9E2DC`).
+   - **Contrast Warning**: Avoid using `--ci-brote` (`#82C96E`) or `--ci-esmeralda` (`#3F8459`) as text copy on `--ci-crema` / `--ci-arena` backgrounds (fails WCAG AA accessibility contrast ratios). Use `--ci-texto-acento` (`#1E4E38`) instead.
+5. **Brand Assets & Icons**: Official logos and sprite icons live in `public/brand/`. No raw emojis are used.
 
 ## 🧑‍💼 Admin: editing the content
 
@@ -70,7 +70,7 @@ How it works:
 
 Things to know:
 - **Defaults vs saved content**: `src/data.js` is the fallback. Saved content overrides it per top-level key, so deleting `content.json` from the Blob returns the site to the defaults on the next build.
-- **Everything is editable except**: the presenter photo, the SVG curve labels, the CIMIENTO wordmark, and the `index.html` title and description.
+- **Everything is editable except**: the presenter photo, the SVG curve labels, the Cimiento Invest logo, and the `index.html` title and description.
 - **Legal copy**: the footer disclaimer and the FAQ answers are editable by decision of the owner. Never add guaranteed-return claims or specific percentage figures. The admin shows a warning on these sections, but it does not block the save.
 - **Concurrent edits**: saves are last-write-wins, with no conflict detection between two editors.
 - **Revoking access**: change `ADMIN_PASSWORD` in Vercel. Changing `SESSION_SECRET` ends every active session.

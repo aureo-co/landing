@@ -35,5 +35,8 @@ lerna-debug.log*
 .vscode/
 *.local
 
+# Extras
+cimiento-invest-assets
+
 # Generated at build time from Vercel Blob
 src/content.generated.json

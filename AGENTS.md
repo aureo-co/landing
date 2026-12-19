@@ -24,12 +24,14 @@ This file provides guidance to agents when working with code in this repository.
 - **Styling**: Styles are flat, scoped to `:root` variables in `src/styles.css`. Layout relies on flexbox wrapping for responsiveness with a single major mobile breakpoint at `640px`.
 - **Accessibility & Contrast**:
   - Touch targets must be $\ge$ 44px. Use `aria-expanded` and `aria-controls` on the Faq buttons.
-  - Do not use the gold `--accent` (`#C9A45C`) as text on `--cream` (insufficient contrast). Use `--gold-text` (`#7A5C1E`) instead.
+  - Do not use `--ci-brote` (`#82C96E`) or `--ci-esmeralda` (`#3F8459`) as text on `--ci-crema` (insufficient contrast). Use `--ci-texto-acento` (`#1E4E38`) instead.
+- **Design Tokens**:
+  - Scoped to `:root` in `src/styles.css` and `src/admin/admin.css`: `--ci-bosque` (`#0E2E26`), `--ci-pino` (`#164035`), `--ci-pino-medio` (`#1F5244`), `--ci-pino-borde` (`#2A5A4B`), `--ci-pino-borde-suave` (`#366B5A`), `--ci-esmeralda` (`#3F8459`), `--ci-brote` (`#82C96E`), `--ci-crema` (`#F4EFE7`), `--ci-arena` (`#ECE6DB`), `--ci-tinta` (`#55605A`), `--ci-texto-acento` (`#1E4E38`), `--ci-suave` (`#D9E2DC`).
 - **Admin conventions**: Admin UI copy is Spanish (es-CO, "tú"). Same constraints as the landing (plain CSS, no UI or state libraries, no router, single breakpoint at `640px`, touch targets >= 44px, labeled inputs, no raw emojis). Validation rules live in `server/validate.js` and are reused by the client; the server is the source of truth.
 - **Admin security rules**: Never log or echo `ADMIN_PASSWORD`, `SESSION_SECRET`, the session cookie, or request bodies from the login endpoint. The API must fail closed (`500 server_misconfigured`) when `ADMIN_PASSWORD` or `SESSION_SECRET` is missing, or when `SESSION_SECRET` is shorter than 32 characters. Blob reads and writes use `access: 'private'` with the pathname `content.json`. Real secrets only go in Vercel env vars or the gitignored `.env.local`; `.env.example` holds placeholders only.
 - **Gotchas**:
-  - Do not use raw emojis; use inline SVG.
+  - Do not use raw emojis; use inline SVG or the brand icon sprite (`/brand/icons/sprite.svg`).
   - No external routers or state management; the landing stays a static single page with no runtime data fetching. The admin is a separate Vite entry, not a route of the landing.
   - All CTAs must use the prefilled `WA` link derived from `waPhone` and `waMessage` in the content.
   - Legal compliance: By explicit owner decision, the footer disclaimer (`footer.legal`) and the FAQ answers are editable from the admin, and the admin only warns, it does not block. Agents must still never add claims of guaranteed returns or specific percentage figures, and must not change the default disclaimer or the default FAQ wording in `data.js` unless the user asks for it.
-  - Not editable from the admin: the presenter photo, the SVG curve labels and `aria-label`, the CIMIENTO wordmark, and the `index.html` title and description.
+  - Not editable from the admin: the presenter photo, the SVG curve labels and `aria-label`, the Cimiento Invest logo, and the `index.html` title and description.

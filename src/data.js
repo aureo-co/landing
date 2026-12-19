@@ -5,9 +5,9 @@ export const WA = `https://wa.me/${waPhone}?text=` + encodeURIComponent(waMessag
 export const nav = [['para-quien', 'Para quién es'], ['programa', 'Programa y fechas'], ['incluye', 'Qué incluye'], ['inversion', 'Inversión'], ['dudas', 'Dudas']];
 export const chips = ['9 sesiones en vivo', 'Todas quedan grabadas', '~18 h de formación práctica', 'Sesiones personalizadas para tu portafolio'];
 export const mix = [
-  ['#C9A45C', 30, 'Renta fija', 'CDTs, bonos y TES'], ['#9ED2B4', 25, 'Renta variable', 'Acciones y ETFs globales'],
-  ['#F4EFE7', 20, 'Fondos', 'FICs y pensiones voluntarias'], ['#5FA38A', 15, 'Inmobiliario', 'Vivienda en planos, Airbnb, remates, Senior living'],
-  ['#8C7A55', 10, 'Alternativos', 'Libranzas, factoring, franquicias, energia solar, maquinaria amarilla']
+  ['#82C96E', 30, 'Renta fija', 'CDTs, bonos y TES'], ['#3F8459', 25, 'Renta variable', 'Acciones y ETFs globales'],
+  ['#F4EFE7', 20, 'Fondos', 'FICs y pensiones voluntarias'], ['#B9D3C4', 15, 'Inmobiliario', 'Vivienda en planos, Airbnb, remates, Senior living'],
+  ['#1F5A49', 10, 'Alternativos', 'Libranzas, factoring, franquicias, energia solar, maquinaria amarilla']
 ];
 export const forYou = [
   ['Tienes ahorros quietos', 'Tu dinero está en una cuenta o en un CDT y sientes que podría rendir más.'],
@@ -222,8 +222,7 @@ export const footer = {
   siteUrl: 'https://www.cimientoinvest.co/',
   siteLabel: 'cimientoinvest.co',
   contacts: [
-    ['Luis Felipe Giraldo', 'Grandes Patrimonios · +57 312 743 3687', 'luis.giraldo@grandespatrimonios.co'],
-    ['Alejandra López de Mesa', 'Zetta Ventures · +57 301 457 1041', 'alejandra@zettaventures.co']
+    ['Luis Felipe Giraldo', 'Grandes Patrimonios · +57 312 743 3687', 'luis.giraldo@grandespatrimonios.co']
   ],
   legal: 'Nuestro contenido es orientación educativa y no constituye una recomendación profesional para realizar inversiones. © 2027 Cimiento. Todos los derechos reservados.'
 };

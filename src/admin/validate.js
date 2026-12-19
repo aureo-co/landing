@@ -55,7 +55,7 @@ const valueAt = (obj, path) => tokens(path).reduce((o, k) => (o == null ? undefi
 const rulePath = (path) => path.replace(/\[\d+\]\[(\d+)\]$/, '[][$1]');
 
 const MESSAGES = {
-  'mix[][0]': 'Usa un color con formato #RRGGBB (por ejemplo #C9A45C).',
+  'mix[][0]': 'Usa un color con formato #RRGGBB (por ejemplo #82C96E).',
   'mix[][1]': 'Escribe un número mayor que 0.',
   'about.linkedinUrl': 'Escribe una URL válida que empiece por https://',
   'footer.siteUrl': 'Escribe una URL válida que empiece por https://',
