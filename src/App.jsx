@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/react';
 import D from './content.js';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon, FOR_YOU_ICONS, SESSION_ICONS, INCLUDES_ICONS } from './icons.jsx';
 
 const Check = ({ c, s = 20, cls = 'nofl' }) => <Icon name="check" s={s} c={c} cls={cls} />;
@@ -13,6 +13,36 @@ const Head = ({ eyebrow, title, children, light }) => (
   </div>
 );
 
+function LibraryMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      ref.current?.querySelector('button')?.focus();
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+  return (
+    <div className="menu" ref={ref}>
+      <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-libreria" onClick={() => setOpen(!open)}>
+        <span>{D.library.label}</span>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={open ? 'chev up' : 'chev'}><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      {open && (
+        <ul id="menu-libreria" className="menu-list">
+          {D.library.items.map(([href, t]) => <li key={href}><a href={href} onClick={() => setOpen(false)}>{t}</a></li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function Nav() {
   return (
     <header className="bg-dark nav-wrap">
@@ -22,6 +52,7 @@ function Nav() {
         </a>
         <div className="nav-links">
           {D.nav.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
+          <LibraryMenu />
           <Cta cls="sm">{D.cta.nav}</Cta>
         </div>
       </nav>

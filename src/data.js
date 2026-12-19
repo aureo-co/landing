@@ -2,6 +2,8 @@ export const waPhone = '573127433687';
 export const waMessage = 'Hola, quiero información para inscribirme en el siguiente cohorte del programa Aprende a invertir de Cimiento.';
 export const WA = `https://wa.me/${waPhone}?text=` + encodeURIComponent(waMessage);
 
+export const library = { label: 'Librería', items: [['/encuesta', 'Encuesta']] };
+
 export const nav = [['para-quien', 'Para quién es'], ['programa', 'Programa y fechas'], ['incluye', 'Qué incluye'], ['inversion', 'Inversión'], ['dudas', 'Dudas']];
 export const chips = ['9 sesiones en vivo', 'Todas quedan grabadas', '~18 h de formación práctica', 'Sesiones personalizadas para tu portafolio'];
 export const mix = [

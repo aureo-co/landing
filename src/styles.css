@@ -51,6 +51,14 @@ h1,h2,h3,.panel-title,.amount,.stat strong,.sn,.num,.w-title,.step strong,.name,
 .nav{padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
 .nav-links a:not(.btn){color:var(--ci-suave);text-decoration:none;font-size:14px;font-weight:500}
+.menu{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:0;cursor:pointer;color:var(--ci-suave);font:500 14px Inter,sans-serif}
+.menu-btn:hover{color:var(--ci-crema)}
+.chev{transition:transform .15s}.chev.up{transform:rotate(180deg)}
+.menu-list{position:absolute;right:0;top:100%;z-index:10;min-width:180px;margin-top:4px;padding:8px;background:var(--ci-pino);border:1px solid var(--ci-pino-borde);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.nav-links .menu-list a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ci-crema);font-size:14px;font-weight:600}
+.nav-links .menu-list a:hover{background:var(--ci-pino-medio);color:var(--ci-brote)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
 .logo-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .ci-logo{width:clamp(140px,16vw,200px);height:auto;display:block}
 .ci-icono{width:24px;height:24px;color:var(--ci-esmeralda);flex-shrink:0;display:inline-block;vertical-align:middle}
@@ -162,4 +170,4 @@ figcaption{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:
 .acc-link{font-size:14px;font-weight:700;color:var(--ci-brote)}.mint{font-size:14px;color:var(--ci-brote)}
 .legal{padding-top:24px;border-top:1px solid var(--ci-pino-borde);font-size:13px;line-height:1.6;color:#A9BAB0}
 
-@media (max-width:640px){.dark-box{padding:36px 24px}.card-lg,.workshop,.about{padding:28px}.nav-links{gap:14px}}
+@media (max-width:640px){.dark-box{padding:36px 24px}.card-lg,.workshop,.about{padding:28px}.nav-links{gap:14px}.menu-list{position:static;margin-top:0}}
