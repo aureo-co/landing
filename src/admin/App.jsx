@@ -11,6 +11,7 @@ const MESSAGES = {
   415: 'El navegador envió un formato inesperado. Recarga la página e inténtalo de nuevo.',
   429: 'Demasiados intentos. Espera unos 15 minutos antes de volver a intentarlo.',
   500: 'El servidor no está configurado correctamente. Avisa al equipo técnico.',
+  422: 'Hay demasiadas respuestas para exportarlas desde aquí. Avisa al equipo técnico.',
   502: 'No se pudo acceder al almacenamiento de contenido. Inténtalo de nuevo en unos minutos.',
   0: 'No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'
 };
@@ -96,6 +97,63 @@ function WaPreview({ content }) {
       {ok ? <><code className="link-p">{link}</code> <a href={link} target="_blank" rel="noopener noreferrer">Probar enlace (se abre en otra pestaña)</a></>
         : <p className="muted">Escribe un teléfono válido para ver el enlace.</p>}
     </div>
+  );
+}
+
+function SurveyResults({ onExpired }) {
+  const [stats, setStats] = useState(null); // null while loading
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const load = async () => {
+    setStats(null); setError('');
+    const r = await api('GET', '/api/survey-export');
+    if (r.status === 401) return onExpired();
+    if (r.status === 200 && typeof r.data.total === 'number') return setStats(r.data);
+    setError(messageFor(r.status));
+  };
+  useEffect(() => { load(); }, []);
+
+  const download = async () => {
+    if (busy) return;
+    setBusy(true); setError('');
+    try {
+      const res = await fetch('/api/survey-export?format=csv', { credentials: 'same-origin' });
+      if (res.status === 401) return onExpired();
+      if (!res.ok) return setError(messageFor(res.status));
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respuestas-encuesta-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setError(messageFor(0));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section id="sec-encuesta" className="sec" aria-labelledby="h-encuesta">
+      <h2 id="h-encuesta" tabIndex={-1}>Respuestas de la encuesta</h2>
+      <p className="muted">Aquí puedes descargar las respuestas de /encuesta. Contienen datos personales: guarda el archivo solo donde lo necesites y bórralo cuando ya no haga falta.</p>
+      <div aria-live="polite">
+        {error && <p className="notice err" role="alert"><Icon n="alert" /><span>{error}</span></p>}
+      </div>
+      {stats === null && !error && <p className="muted" role="status">Cargando respuestas…</p>}
+      {stats && (
+        <dl className="stats">
+          <div><dt>Total</dt><dd>{stats.total}</dd></div>
+          {Object.entries(stats.perfiles).map(([k, n]) => <div key={k}><dt>Perfil {k}</dt><dd>{n}</dd></div>)}
+        </dl>
+      )}
+      {stats && stats.total === 0 && <p className="muted">Todavía no hay respuestas guardadas.</p>}
+      <div className="row-btns">
+        <button type="button" className="btn-p" onClick={download} disabled={busy || !stats || stats.total === 0}>{busy ? 'Preparando…' : 'Descargar CSV'}</button>
+        <button type="button" className="btn-s" onClick={load} disabled={busy || (stats === null && !error)}>Actualizar</button>
+      </div>
+    </section>
   );
 }
 
@@ -227,6 +285,7 @@ export default function App() {
             {SECTIONS.map((s) => (
               <li key={s.id}><a href={'#sec-' + s.id}>{s.title}{secErrors(s) > 0 && <span className="badge-e">{secErrors(s)} {secErrors(s) === 1 ? 'error' : 'errores'}</span>}</a></li>
             ))}
+            <li><a href="#sec-encuesta">Respuestas de la encuesta</a></li>
           </ul>
           <button type="button" className="btn-s" onClick={() => setConfirm('all')}>Restaurar todo a los valores originales</button>
         </nav>
@@ -261,6 +320,7 @@ export default function App() {
               </section>
             );
           })}
+          <SurveyResults onExpired={() => { setExpired(true); setPhase('login'); }} />
         </main>
       </div>
     </div>
